@@ -10,9 +10,11 @@ Alongaí é um projeto criado para resolver um problema que encontrei em minha r
 
 O Alongaí oferece:
 
-- ⚡ Tempos personalizáveis (atividade/alongamento)
-- 🔔 Notificação de transição entre modos
-- ⏱️ Temporizador de transição
+- ⚡ Tempos personalizáveis (atividade, preparação e alongamento), salvos no navegador
+- 🔔 Sinos e música em cada troca de modo, com fade no fim do alongamento
+- 🖥️ Notificação do sistema e contagem no título da aba quando o app está em segundo plano
+- 🔇 Botão para silenciar só a música do alongamento
+- ⏱️ Relógio baseado no horário de término, preciso mesmo com a aba minimizada
 
 ## Como Funciona
 
@@ -29,6 +31,16 @@ O Alongaí oferece:
 - React
 - TypeScript
 - Vite
+- Vitest
+
+## 🗂️ Estrutura
+
+```
+src/
+  lib/         lógica pura e testada (ciclo do timer, fade, limites dos campos, notificações)
+  hooks/       useDualTimer (relógio), useTimerAudio (sons), useNumericInput, usePersistentState
+  components/  DualTimer, a tela do timer
+```
 
 ## 🚀 Como Executar
 
@@ -38,4 +50,8 @@ O Alongaí oferece:
 
 ```bash
   npm run dev
+```
+
+```bash
+  npm test
 ```
